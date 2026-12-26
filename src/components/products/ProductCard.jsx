@@ -34,7 +34,7 @@ const ProductCard = ({ name, discription, category, price, image }) => {
       </div>
 
       <div className="px-4 pb-4 sm:px-5 sm:pb-5">
-        <Button btnTxt={"Add to Cart"} />
+        <Button btnTxt={"Add to Cart"}  />
       </div>
     </article>
   );
