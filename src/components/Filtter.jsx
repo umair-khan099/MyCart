@@ -1,7 +1,12 @@
 import React from "react";
 import Input from "./common/Input";
 
-const Filtter = ({ categories, handleCategoryButton }) => {
+const Filtter = ({
+  categories,
+  handleCategoryButton,
+  handleSearch,
+  searchedItemName,
+}) => {
   // let cat = [];
   // console.log(products[0].category);
   // const filttering = () => {
@@ -38,7 +43,12 @@ const Filtter = ({ categories, handleCategoryButton }) => {
         ))}
       </ul>
       <div className="w-full md:w-72 lg:w-80">
-        <Input type={"text"} placeholder={"Search By Product Name"} />
+        <Input
+          searchedItemName={searchedItemName}
+          handleSearch={handleSearch}
+          type={"text"}
+          placeholder={"Search By Product Name"}
+        />
       </div>
     </section>
   );

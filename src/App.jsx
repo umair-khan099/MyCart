@@ -1,42 +1,122 @@
 import React, { useEffect, useState } from "react";
-import Navbar from "./components/Navbar";
 import ProductList from "./components/products/ProductList";
 import Filtter from "./components/Filtter";
 import products from "./Data/Products";
+import { Route, Routes } from "react-router-dom";
+import MainLayout from "./components/MainLayout";
+import CartLayout from "./components/cart/CartLayout";
 
 const App = () => {
   const [allProducts, setAllProducts] = useState(products);
   const [selectedCategory, setselectedCategory] = useState("All");
+  const [searchedItemName, setSearchedItemName] = useState("");
+  const [cartItems, setCartItems] = useState([]);
 
+  console.log(cartItems);
+  const handleAddToCart = (product) => {
+    console.log("product", product);
+    setCartItems((prev) => {
+      const exists = prev.find((item) => item.id === product.id);
+
+      if (exists) {
+        return prev.map((item) =>
+          item.id === product.id
+            ? {
+                ...item,
+                quantity: item.quantity + 1,
+                totalPrice: (item.quantity + 1) * item.price,
+              }
+            : item,
+        );
+      }
+      return [...prev, { ...product, quantity: 1, totalPrice: product.price }];
+    });
+    console.log(cartItems);
+  };
+
+  // category Options Array
   let categories = [
     "All",
     ...new Set(allProducts.map((product) => product.category)),
   ];
 
+  // All filter logic Search And Category Wise
   let filteredProducts =
     selectedCategory === "All"
       ? allProducts
       : allProducts.filter((product) => product.category === selectedCategory);
 
+  filteredProducts = filteredProducts.filter((product) =>
+    product.name
+      .toLowerCase()
+      .includes(searchedItemName.toLocaleLowerCase().trim()),
+  );
+
+  // filter  -  search hander
+  const handleSearch = (value) => {
+    setSearchedItemName(value);
+    console.log(value);
+  };
+
+  //  filter - category handler
   const handleCategoryButton = (category) => {
     setselectedCategory(category);
     console.log(category);
     console.log(filteredProducts);
   };
-  return (
-    <div className="min-h-screen pb-20 text-zinc-100">
-      <Navbar />
 
-      <main className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
-        <Filtter
-          products={allProducts}
-          categories={categories}
-          handleCategoryButton={handleCategoryButton}
+  return (
+    <Routes>
+      <Route path="/" element={<MainLayout />}>
+        <Route
+          index
+          element={
+            <>
+              <Filtter
+                searchedItemName={searchedItemName}
+                handleSearch={handleSearch}
+                products={allProducts}
+                categories={categories}
+                handleCategoryButton={handleCategoryButton}
+              />
+
+              <ProductList
+                products={filteredProducts}
+                handleAddToCart={handleAddToCart}
+              />
+            </>
+          }
         />
-        <ProductList products={filteredProducts} />
-      </main>
-    </div>
+        <Route path="/cart" element={<CartLayout cartItems={cartItems} />} />
+      </Route>
+    </Routes>
   );
 };
 
 export default App;
+
+// <div className="min-h-screen pb-20 text-zinc-100">
+//   <Routes>
+//     <Route path="/" element={<Navbar />} />
+//     <main className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+//       <Route
+//         path="/"
+//         element={
+//           <Filtter
+//             searchedItemName={searchedItemName}
+//             handleSearch={handleSearch}
+//             products={allProducts}
+//             categories={categories}
+//             handleCategoryButton={handleCategoryButton}
+//           />
+//         }
+//       />
+
+//       <Route path="/" element={<ProductList
+//       products={filteredProducts}
+//       handleAddToCart={handleAddToCart}
+//     />} />
+//     </main>
+//   </Routes>
+// </div>
+// );

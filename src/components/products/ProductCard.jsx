@@ -1,7 +1,15 @@
 import React from "react";
 import Button from "../common/Button";
 
-const ProductCard = ({ name, discription, category, price, image }) => {
+const ProductCard = ({
+  name,
+  discription,
+  category,
+  price,
+  image,
+  handleAddToCart,
+  product,
+}) => {
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121215]/90 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#c8ff00]/50 hover:bg-[#16161a] hover:shadow-[0_18px_45px_-16px_rgba(200,255,0,0.22)]">
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-900">
@@ -34,7 +42,10 @@ const ProductCard = ({ name, discription, category, price, image }) => {
       </div>
 
       <div className="px-4 pb-4 sm:px-5 sm:pb-5">
-        <Button btnTxt={"Add to Cart"}  />
+        <Button
+          handleAddToCart={() => handleAddToCart(product)}
+          btnTxt={"Add to Cart"}
+        />
       </div>
     </article>
   );
