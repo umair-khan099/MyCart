@@ -2,7 +2,12 @@ import React from "react";
 import Button from "../common/Button";
 import CartCard from "./CartCard";
 
-const CartLayout = ({ cartItems }) => {
+const CartLayout = ({
+  cartItems,
+  handleIncriseCartItemQuantity,
+  handleDicriseCartItemQuantity,
+  removeItemFromCart,
+}) => {
   return (
     <section className="mx-auto flex max-w-5xl flex-col gap-6 pb-10">
       <div className="flex items-center gap-3 border-b border-white/10 pb-5">
@@ -15,7 +20,12 @@ const CartLayout = ({ cartItems }) => {
         </span>
       </div>
 
-      <CartCard cartItems={cartItems} />
+      <CartCard
+        cartItems={cartItems}
+        handleIncriseCartItemQuantity={handleIncriseCartItemQuantity}
+        handleDicriseCartItemQuantity={handleDicriseCartItemQuantity}
+        removeItemFromCart={removeItemFromCart}
+      />
     </section>
   );
 };

@@ -43,7 +43,7 @@ const ProductCard = ({
 
       <div className="px-4 pb-4 sm:px-5 sm:pb-5">
         <Button
-          handleAddToCart={() => handleAddToCart(product)}
+          onclick={() => handleAddToCart(product)}
           btnTxt={"Add to Cart"}
         />
       </div>

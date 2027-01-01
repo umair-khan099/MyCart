@@ -1,10 +1,15 @@
 import React from "react";
 import Button from "../common/Button";
 
-const CartCard = ({ cartItems }) => {
+const CartCard = ({
+  cartItems,
+  handleIncriseCartItemQuantity,
+  handleDicriseCartItemQuantity,
+  removeItemFromCart,
+}) => {
   return (
     <div className="flex flex-col gap-4">
-      {cartItems.map((item) => (
+      {cartItems?.map((item) => (
         <>
           <div className="group flex flex-col gap-5 rounded-2xl border border-white/10 bg-[#121215]/90 p-4 shadow-[0_12px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl transition-all duration-300 hover:border-[#c8ff00]/45 hover:bg-[#16161a] hover:shadow-[0_18px_48px_-16px_rgba(200,255,0,0.18)] sm:flex-row sm:items-center sm:p-5">
             <img
@@ -30,14 +35,23 @@ const CartCard = ({ cartItems }) => {
                 ₹{item.totalPrice}
               </p>
               <div className="flex items-center gap-2 self-start rounded-xl border border-white/10 bg-[#0a0a0b]/80 p-1 sm:self-end [&_button]:flex [&_button]:h-8 [&_button]:w-8 [&_button]:items-center [&_button]:justify-center [&_button]:rounded-lg [&_button]:p-0 [&_button]:font-mono [&_button]:text-base">
-                <Button btnTxt={"-"} />
+                <Button
+                  onclick={() => handleDicriseCartItemQuantity(item)}
+                  btnTxt={"-"}
+                />
                 <span className="min-w-8 text-center font-mono text-sm font-bold text-white tabular-nums">
                   {item.quantity}
                 </span>
-                <Button btnTxt={"+"} />
+                <Button
+                  onclick={() => handleIncriseCartItemQuantity(item)}
+                  btnTxt={"+"}
+                />
               </div>
               <div className="w-full sm:w-auto [&_button]:rounded-lg [&_button]:border [&_button]:border-white/10 [&_button]:bg-white/[0.03] [&_button]:px-4 [&_button]:py-2 [&_button]:font-mono [&_button]:text-[11px] [&_button]:font-medium [&_button]:tracking-wider [&_button]:text-zinc-400 [&_button]:uppercase [&_button]:hover:border-red-500/40 [&_button]:hover:bg-red-500/10 [&_button]:hover:text-red-400 [&_button]:hover:shadow-none">
-                <Button btnTxt={"Remove Item"} />
+                <Button
+                  onclick={() => removeItemFromCart(item)}
+                  btnTxt={"Remove Item"}
+                />
               </div>
             </div>
           </div>

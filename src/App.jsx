@@ -10,9 +10,13 @@ const App = () => {
   const [allProducts, setAllProducts] = useState(products);
   const [selectedCategory, setselectedCategory] = useState("All");
   const [searchedItemName, setSearchedItemName] = useState("");
-  const [cartItems, setCartItems] = useState([]);
+  const [cartItems, setCartItems] = useState(() => {
+    const savedCart = localStorage.getItem("cartItems");
+    return savedCart ? JSON.parse(savedCart) : [];
+  });
 
   console.log(cartItems);
+
   const handleAddToCart = (product) => {
     console.log("product", product);
     setCartItems((prev) => {
@@ -34,6 +38,43 @@ const App = () => {
     console.log(cartItems);
   };
 
+  const handleIncriseCartItemQuantity = (product) => {
+    console.log("cartItems", product);
+
+    setCartItems((prev) => {
+      return prev?.map((item) =>
+        item.id === product.id
+          ? {
+              ...item,
+              quantity: item.quantity + 1,
+              totalPrice: (item.quantity + 1) * item.price,
+            }
+          : item,
+      );
+    });
+  };
+
+  const handleDicriseCartItemQuantity = (product) => {
+    console.log(product);
+    setCartItems((prev) => {
+      return prev.map((item) =>
+        item.id === product.id && item.quantity > 1
+          ? {
+              ...item,
+              quantity: item.quantity - 1,
+              totalPrice: (item.quantity - 1) * item.price,
+            }
+          : item,
+      );
+    });
+  };
+
+  const removeItemFromCart = (product) => {
+    console.log(product);
+    setCartItems((prev) => {
+      return prev.filter((item) => item.id !== product.id);
+    });
+  };
   // category Options Array
   let categories = [
     "All",
@@ -64,10 +105,14 @@ const App = () => {
     console.log(category);
     console.log(filteredProducts);
   };
+  const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
 
+  useEffect(() => {
+    localStorage.setItem("cartItems", JSON.stringify(cartItems));
+  }, [cartItems]);
   return (
     <Routes>
-      <Route path="/" element={<MainLayout />}>
+      <Route path="/" element={<MainLayout cartCount={cartCount} />}>
         <Route
           index
           element={
@@ -87,7 +132,17 @@ const App = () => {
             </>
           }
         />
-        <Route path="/cart" element={<CartLayout cartItems={cartItems} />} />
+        <Route
+          path="/cart"
+          element={
+            <CartLayout
+              cartItems={cartItems}
+              handleIncriseCartItemQuantity={handleIncriseCartItemQuantity}
+              handleDicriseCartItemQuantity={handleDicriseCartItemQuantity}
+              removeItemFromCart={removeItemFromCart}
+            />
+          }
+        />
       </Route>
     </Routes>
   );
