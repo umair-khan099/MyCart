@@ -1,6 +1,7 @@
 import React from "react";
 import Button from "../common/Button";
 import CartCard from "./CartCard";
+import CartInvoice from "./CartInvoice";
 
 const CartLayout = ({
   cartItems,
@@ -26,6 +27,7 @@ const CartLayout = ({
         handleDicriseCartItemQuantity={handleDicriseCartItemQuantity}
         removeItemFromCart={removeItemFromCart}
       />
+      <CartInvoice cartItems={cartItems} />
     </section>
   );
 };

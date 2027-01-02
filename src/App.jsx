@@ -10,6 +10,7 @@ const App = () => {
   const [allProducts, setAllProducts] = useState(products);
   const [selectedCategory, setselectedCategory] = useState("All");
   const [searchedItemName, setSearchedItemName] = useState("");
+  const [showSuggestions, setShowSuggestions] = useState(false);
   const [cartItems, setCartItems] = useState(() => {
     const savedCart = localStorage.getItem("cartItems");
     return savedCart ? JSON.parse(savedCart) : [];
@@ -75,6 +76,19 @@ const App = () => {
       return prev.filter((item) => item.id !== product.id);
     });
   };
+
+  //  filter - category handler
+  const handleCategoryButton = (category) => {
+    setselectedCategory(category);
+    setShowSuggestions(false);
+  };
+
+  // filter  -  search hander
+  const handleSearch = (value) => {
+    setSearchedItemName(value);
+    setShowSuggestions(true);
+  };
+
   // category Options Array
   let categories = [
     "All",
@@ -93,23 +107,16 @@ const App = () => {
       .includes(searchedItemName.toLocaleLowerCase().trim()),
   );
 
-  // filter  -  search hander
-  const handleSearch = (value) => {
-    setSearchedItemName(value);
-    console.log(value);
-  };
+  const suggestions = searchedItemName.trim()
+    ? filteredProducts.map((product) => product.name)
+    : [];
 
-  //  filter - category handler
-  const handleCategoryButton = (category) => {
-    setselectedCategory(category);
-    console.log(category);
-    console.log(filteredProducts);
-  };
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
 
   useEffect(() => {
     localStorage.setItem("cartItems", JSON.stringify(cartItems));
   }, [cartItems]);
+
   return (
     <Routes>
       <Route path="/" element={<MainLayout cartCount={cartCount} />}>
@@ -123,6 +130,9 @@ const App = () => {
                 products={allProducts}
                 categories={categories}
                 handleCategoryButton={handleCategoryButton}
+                suggestions={suggestions}
+                showSuggestions={showSuggestions}
+                setSearchedItemName={setSearchedItemName}
               />
 
               <ProductList
